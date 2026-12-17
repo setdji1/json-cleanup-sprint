@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const entry = `// JSON cleanup: keep the first record for each id, then sort by id.
 // One pass with a Map indexes the survivors, so duplicates are
 // dropped in linear time and every field is preserved untouched.
+// An empty array naturally yields an empty array.
 import { readFileSync } from "node:fs";
 
 const records = JSON.parse(readFileSync(0, "utf8"));
